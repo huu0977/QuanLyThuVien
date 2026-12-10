@@ -67,6 +67,12 @@
     <Compile Include="AboutBox.Designer.cs">
       <DependentUpon>AboutBox.cs</DependentUpon>
     </Compile>
+    <Compile Include="FLASH.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FLASH.Designer.cs">
+      <DependentUpon>FLASH.cs</DependentUpon>
+    </Compile>
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -106,6 +112,9 @@
     <EmbeddedResource Include="AboutBox.resx">
       <DependentUpon>AboutBox.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FLASH.resx">
+      <DependentUpon>FLASH.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
@@ -124,6 +133,7 @@
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
     </Compile>
     <EmbeddedResource Include="QLMS.resx">
       <DependentUpon>QLMS.cs</DependentUpon>
@@ -174,6 +184,8 @@
     <Content Include="obj\Debug\QuanLyThuVien.csproj.FileListAbsolute.txt" />
     <Content Include="obj\Debug\QuanLyThuVien.exe" />
     <Content Include="obj\Debug\QuanLyThuVien.pdb" />
+    <None Include="Resources\F4bfd9e1649e82dcfdbe.jpg" />
+    <None Include="Resources\istockphoto-2161846467-612x612.jpg" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="bin\Release\" />

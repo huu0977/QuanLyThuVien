@@ -36,12 +36,11 @@
             this.quảnLýToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuMuon = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuTra = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuSach = new System.Windows.Forms.ToolStripMenuItem();
             this.báoCáoThốngKêToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.trợGiúpToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.mnuHuongDan = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuThongTin = new System.Windows.Forms.ToolStripMenuItem();
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
-            this.mnuSach = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -55,7 +54,7 @@
             this.trợGiúpToolStripMenuItem});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(800, 30);
+            this.menuStrip1.Size = new System.Drawing.Size(800, 28);
             this.menuStrip1.TabIndex = 0;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -66,26 +65,26 @@
             this.mnuDangXuat,
             this.mnuThoat});
             this.hệThốngToolStripMenuItem.Name = "hệThốngToolStripMenuItem";
-            this.hệThốngToolStripMenuItem.Size = new System.Drawing.Size(85, 26);
+            this.hệThốngToolStripMenuItem.Size = new System.Drawing.Size(85, 24);
             this.hệThốngToolStripMenuItem.Text = "&Hệ thống";
             // 
             // mnuDangNhap
             // 
             this.mnuDangNhap.Name = "mnuDangNhap";
-            this.mnuDangNhap.Size = new System.Drawing.Size(187, 26);
+            this.mnuDangNhap.Size = new System.Drawing.Size(224, 26);
             this.mnuDangNhap.Text = "Đăng &nhập…";
             // 
             // mnuDangXuat
             // 
             this.mnuDangXuat.Name = "mnuDangXuat";
-            this.mnuDangXuat.Size = new System.Drawing.Size(187, 26);
+            this.mnuDangXuat.Size = new System.Drawing.Size(224, 26);
             this.mnuDangXuat.Text = "Đăng &xuất";
             // 
             // mnuThoat
             // 
             this.mnuThoat.Name = "mnuThoat";
             this.mnuThoat.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Alt | System.Windows.Forms.Keys.F4)));
-            this.mnuThoat.Size = new System.Drawing.Size(187, 26);
+            this.mnuThoat.Size = new System.Drawing.Size(224, 26);
             this.mnuThoat.Text = "&Thoát ";
             // 
             // quảnLýToolStripMenuItem
@@ -95,7 +94,7 @@
             this.mnuTra,
             this.mnuSach});
             this.quảnLýToolStripMenuItem.Name = "quảnLýToolStripMenuItem";
-            this.quảnLýToolStripMenuItem.Size = new System.Drawing.Size(73, 26);
+            this.quảnLýToolStripMenuItem.Size = new System.Drawing.Size(73, 24);
             this.quảnLýToolStripMenuItem.Text = "&Quản lý";
             // 
             // mnuMuon
@@ -112,28 +111,27 @@
             this.mnuTra.Text = "&Quản lý trả sách";
             this.mnuTra.Click += new System.EventHandler(this.mnuTra_Click);
             // 
+            // mnuSach
+            // 
+            this.mnuSach.Name = "mnuSach";
+            this.mnuSach.Size = new System.Drawing.Size(224, 26);
+            this.mnuSach.Text = "&Quản lý sách";
+            this.mnuSach.Click += new System.EventHandler(this.mnuSach_Click);
+            // 
             // báoCáoThốngKêToolStripMenuItem
             // 
             this.báoCáoThốngKêToolStripMenuItem.Name = "báoCáoThốngKêToolStripMenuItem";
-            this.báoCáoThốngKêToolStripMenuItem.Size = new System.Drawing.Size(152, 26);
+            this.báoCáoThốngKêToolStripMenuItem.Size = new System.Drawing.Size(152, 24);
             this.báoCáoThốngKêToolStripMenuItem.Text = "&Báo cáo - Thống kê";
             this.báoCáoThốngKêToolStripMenuItem.Click += new System.EventHandler(this.báoCáoThốngKêToolStripMenuItem_Click);
             // 
             // trợGiúpToolStripMenuItem
             // 
             this.trợGiúpToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.mnuHuongDan,
             this.mnuThongTin});
             this.trợGiúpToolStripMenuItem.Name = "trợGiúpToolStripMenuItem";
-            this.trợGiúpToolStripMenuItem.Size = new System.Drawing.Size(78, 26);
+            this.trợGiúpToolStripMenuItem.Size = new System.Drawing.Size(78, 24);
             this.trợGiúpToolStripMenuItem.Text = "&Trợ giúp";
-            // 
-            // mnuHuongDan
-            // 
-            this.mnuHuongDan.Name = "mnuHuongDan";
-            this.mnuHuongDan.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.F1)));
-            this.mnuHuongDan.Size = new System.Drawing.Size(298, 26);
-            this.mnuHuongDan.Text = "&Hướng dẫn sử dụng…";
             // 
             // mnuThongTin
             // 
@@ -151,13 +149,6 @@
             this.statusStrip1.Size = new System.Drawing.Size(800, 22);
             this.statusStrip1.TabIndex = 1;
             this.statusStrip1.Text = "statusStrip1";
-            // 
-            // mnuSach
-            // 
-            this.mnuSach.Name = "mnuSach";
-            this.mnuSach.Size = new System.Drawing.Size(224, 26);
-            this.mnuSach.Text = "&Quản lý sách";
-            this.mnuSach.Click += new System.EventHandler(this.mnuSach_Click);
             // 
             // Form1
             // 
@@ -191,7 +182,6 @@
         private System.Windows.Forms.ToolStripMenuItem báoCáoThốngKêToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem trợGiúpToolStripMenuItem;
         private System.Windows.Forms.StatusStrip statusStrip1;
-        private System.Windows.Forms.ToolStripMenuItem mnuHuongDan;
         private System.Windows.Forms.ToolStripMenuItem mnuThongTin;
         private System.Windows.Forms.ToolStripMenuItem mnuMuon;
         private System.Windows.Forms.ToolStripMenuItem mnuTra;

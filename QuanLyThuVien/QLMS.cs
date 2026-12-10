@@ -25,10 +25,7 @@ namespace QuanLyThuVien
 
         }
 
-        private string str = @"Data Source=.;
-                               Initial Catalog=QuanLyThuVien;
-                               Integrated Security=True;
-                               TrustServerCertificate=True";
+        private string str = @"Data Source=.\SQL2017EXPRESS;Initial Catalog=QuanLyThuVien;Integrated Security=True";
 
         private void QLMS_Load(object sender, EventArgs e)
         {

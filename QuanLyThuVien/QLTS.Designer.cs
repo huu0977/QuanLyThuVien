@@ -39,23 +39,23 @@
             this.label1 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.cboTimKiem = new System.Windows.Forms.ComboBox();
             this.btnTimKiem = new System.Windows.Forms.Button();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.btnThoat = new System.Windows.Forms.Button();
-            this.btnXacNhan = new System.Windows.Forms.Button();
             this.txtTienPhat = new System.Windows.Forms.TextBox();
             this.txtNgayTre = new System.Windows.Forms.TextBox();
+            this.label7 = new System.Windows.Forms.Label();
             this.cboTinhTrang = new System.Windows.Forms.ComboBox();
             this.dtpNgayTra = new System.Windows.Forms.DateTimePicker();
             this.label6 = new System.Windows.Forms.Label();
-            this.label5 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
-            this.cboTimKiem = new System.Windows.Forms.ComboBox();
+            this.btnThoat = new System.Windows.Forms.Button();
+            this.btnXacNhan = new System.Windows.Forms.Button();
+            this.label5 = new System.Windows.Forms.Label();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
-            this.btnSua = new System.Windows.Forms.Button();
-            this.label7 = new System.Windows.Forms.Label();
             this.cboTT = new System.Windows.Forms.ComboBox();
+            this.btnSua = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvChiTiet)).BeginInit();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
@@ -134,7 +134,7 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(163)));
-            this.label1.Location = new System.Drawing.Point(231, 18);
+            this.label1.Location = new System.Drawing.Point(302, 9);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(301, 32);
             this.label1.TabIndex = 10;
@@ -160,6 +160,14 @@
             this.groupBox1.TabIndex = 11;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Tra cứu phiếu mượn";
+            // 
+            // cboTimKiem
+            // 
+            this.cboTimKiem.FormattingEnabled = true;
+            this.cboTimKiem.Location = new System.Drawing.Point(155, 22);
+            this.cboTimKiem.Name = "cboTimKiem";
+            this.cboTimKiem.Size = new System.Drawing.Size(194, 24);
+            this.cboTimKiem.TabIndex = 15;
             // 
             // btnTimKiem
             // 
@@ -188,25 +196,6 @@
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Xác nhận trả sách";
             // 
-            // btnThoat
-            // 
-            this.btnThoat.Location = new System.Drawing.Point(794, 560);
-            this.btnThoat.Name = "btnThoat";
-            this.btnThoat.Size = new System.Drawing.Size(116, 23);
-            this.btnThoat.TabIndex = 15;
-            this.btnThoat.Text = "Thoát";
-            this.btnThoat.UseVisualStyleBackColor = true;
-            this.btnThoat.Click += new System.EventHandler(this.btnThoat_Click);
-            // 
-            // btnXacNhan
-            // 
-            this.btnXacNhan.Location = new System.Drawing.Point(794, 526);
-            this.btnXacNhan.Name = "btnXacNhan";
-            this.btnXacNhan.Size = new System.Drawing.Size(116, 23);
-            this.btnXacNhan.TabIndex = 15;
-            this.btnXacNhan.Text = "Xác nhận trả sách";
-            this.btnXacNhan.UseVisualStyleBackColor = true;
-            // 
             // txtTienPhat
             // 
             this.txtTienPhat.Location = new System.Drawing.Point(343, 29);
@@ -220,6 +209,15 @@
             this.txtNgayTre.Name = "txtNgayTre";
             this.txtNgayTre.Size = new System.Drawing.Size(113, 22);
             this.txtNgayTre.TabIndex = 6;
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Location = new System.Drawing.Point(262, 66);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(75, 16);
+            this.label7.TabIndex = 3;
+            this.label7.Text = "Số ngày trễ";
             // 
             // cboTinhTrang
             // 
@@ -250,15 +248,6 @@
             this.label6.TabIndex = 3;
             this.label6.Text = "Tiền Phạt";
             // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(6, 66);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(72, 16);
-            this.label5.TabIndex = 3;
-            this.label5.Text = "Tình Trạng";
-            // 
             // label3
             // 
             this.label3.AutoSize = true;
@@ -277,13 +266,33 @@
             this.label2.TabIndex = 3;
             this.label2.Text = "Ngày Trả Thực Tế";
             // 
-            // cboTimKiem
+            // btnThoat
             // 
-            this.cboTimKiem.FormattingEnabled = true;
-            this.cboTimKiem.Location = new System.Drawing.Point(155, 22);
-            this.cboTimKiem.Name = "cboTimKiem";
-            this.cboTimKiem.Size = new System.Drawing.Size(194, 24);
-            this.cboTimKiem.TabIndex = 15;
+            this.btnThoat.Location = new System.Drawing.Point(794, 560);
+            this.btnThoat.Name = "btnThoat";
+            this.btnThoat.Size = new System.Drawing.Size(116, 23);
+            this.btnThoat.TabIndex = 15;
+            this.btnThoat.Text = "Thoát";
+            this.btnThoat.UseVisualStyleBackColor = true;
+            this.btnThoat.Click += new System.EventHandler(this.btnThoat_Click);
+            // 
+            // btnXacNhan
+            // 
+            this.btnXacNhan.Location = new System.Drawing.Point(794, 526);
+            this.btnXacNhan.Name = "btnXacNhan";
+            this.btnXacNhan.Size = new System.Drawing.Size(116, 23);
+            this.btnXacNhan.TabIndex = 15;
+            this.btnXacNhan.Text = "Xác nhận trả sách";
+            this.btnXacNhan.UseVisualStyleBackColor = true;
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Location = new System.Drawing.Point(6, 66);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(72, 16);
+            this.label5.TabIndex = 3;
+            this.label5.Text = "Tình Trạng";
             // 
             // groupBox3
             // 
@@ -297,25 +306,6 @@
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "Cập Nhật";
             // 
-            // btnSua
-            // 
-            this.btnSua.Location = new System.Drawing.Point(6, 26);
-            this.btnSua.Name = "btnSua";
-            this.btnSua.Size = new System.Drawing.Size(116, 23);
-            this.btnSua.TabIndex = 15;
-            this.btnSua.Text = "Sửa";
-            this.btnSua.UseVisualStyleBackColor = true;
-            this.btnSua.Click += new System.EventHandler(this.btnSua_Click);
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(262, 66);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(75, 16);
-            this.label7.TabIndex = 3;
-            this.label7.Text = "Số ngày trễ";
-            // 
             // cboTT
             // 
             this.cboTT.FormattingEnabled = true;
@@ -327,6 +317,16 @@
             this.cboTT.Name = "cboTT";
             this.cboTT.Size = new System.Drawing.Size(121, 24);
             this.cboTT.TabIndex = 7;
+            // 
+            // btnSua
+            // 
+            this.btnSua.Location = new System.Drawing.Point(6, 26);
+            this.btnSua.Name = "btnSua";
+            this.btnSua.Size = new System.Drawing.Size(116, 23);
+            this.btnSua.TabIndex = 15;
+            this.btnSua.Text = "Sửa";
+            this.btnSua.UseVisualStyleBackColor = true;
+            this.btnSua.Click += new System.EventHandler(this.btnSua_Click);
             // 
             // QLTS
             // 
@@ -340,7 +340,9 @@
             this.Controls.Add(this.dgvChiTiet);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.label1);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Name = "QLTS";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "QLTS";
             this.Load += new System.EventHandler(this.QLTS_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvChiTiet)).EndInit();

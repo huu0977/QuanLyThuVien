@@ -13,9 +13,8 @@ namespace QuanLyThuVien
 {
     public partial class ThongKe : Form
     {
-
-        string connectionString = @"Data Source=LAPTOP-NI0S7IB6\SQL2017EXPRESS;Initial Catalog=QuanLyThuVien;Integrated Security=True";
-
+        SqlConnection con = new SqlConnection();
+       
         public ThongKe()
         {
             InitializeComponent();
@@ -24,37 +23,44 @@ namespace QuanLyThuVien
         private void ThongKe_Load(object sender, EventArgs e)
         {
 
-            LoadSoLieuTongQuan();
-        }
-        private void LoadSoLieuTongQuan()
-        {
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            // Mở kết nối đến database QuanLyThuVien
+            if (con.State == ConnectionState.Closed)
             {
-                try
-                {
-                    conn.Open();
-
-                    // Sách còn lại trong kho
-                    SqlCommand cmdConLai = new SqlCommand("SELECT ISNULL(SUM(SoLuongConLai), 0) FROM Sach", conn);
-                    lblSachConLai.Text = cmdConLai.ExecuteScalar().ToString() + " cuốn";
-
-                    // Sách đang mượn (chưa có ngày trả thực tế)
-                    SqlCommand cmdDangMuon = new SqlCommand("SELECT ISNULL(SUM(SoLuong), 0) FROM ChiTietPhieuMuon WHERE NgayTraThucTe IS NULL", conn);
-                    lblSachDangMuon.Text = cmdDangMuon.ExecuteScalar().ToString() + " cuốn";
-
-                    // Sách quá hạn (chưa trả và ngày hạn trả nhỏ hơn ngày hiện tại)
-                    string sqlQuaHan = @"SELECT ISNULL(SUM(ct.SoLuong), 0) 
-                                         FROM ChiTietPhieuMuon ct 
-                                         JOIN PhieuMuon pm ON ct.MaPhieuMuon = pm.MaPhieuMuon 
-                                         WHERE ct.NgayTraThucTe IS NULL AND pm.HanTra < CAST(GETDATE() AS DATE)";
-                    SqlCommand cmdQuaHan = new SqlCommand(sqlQuaHan, conn);
-                    lblSachQuaHan.Text = cmdQuaHan.ExecuteScalar().ToString() + " cuốn";
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Lỗi tải số liệu: " + ex.Message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
+                con.ConnectionString = @"Data Source=.\SQL2017EXPRESS;Initial Catalog=QuanLyThuVien;Integrated Security=True";
+                con.Open();
             }
+
+            // 1. Tính tổng số sách còn lại và hiển thị lên lblSachConLai
+            string sachConLaiSql = "SELECT ISNULL(SUM(SoLuongConLai), 0) FROM Sach";
+            SqlCommand cmdConLai = new SqlCommand(sachConLaiSql, con);
+            lblSachConLai.Text = cmdConLai.ExecuteScalar().ToString() + " cuốn";
+
+            // 2. Tính tổng số sách đang mượn và hiển thị lên lblSachDangMuon
+            string sachDangMuonSql = "SELECT ISNULL(SUM(SoLuong), 0) FROM ChiTietPhieuMuon WHERE NgayTraThucTe IS NULL";
+            SqlCommand cmdDangMuon = new SqlCommand(sachDangMuonSql, con);
+            lblSachDangMuon.Text = cmdDangMuon.ExecuteScalar().ToString() + " cuốn";
+
+            // 3. Tính tổng số sách quá hạn và hiển thị lên lblSachQuaHan
+            string sachQuaHanSql = @"SELECT ISNULL(SUM(ct.SoLuong), 0) 
+                                     FROM ChiTietPhieuMuon ct 
+                                     JOIN PhieuMuon pm ON ct.MaPhieuMuon = pm.MaPhieuMuon 
+                                     WHERE ct.NgayTraThucTe IS NULL AND pm.HanTra < CAST(GETDATE() AS DATE)";
+            SqlCommand cmdQuaHan = new SqlCommand(sachQuaHanSql, con);
+            lblSachQuaHan.Text = cmdQuaHan.ExecuteScalar().ToString() + " cuốn";
+
+            // 4. Hiển thị dữ liệu của bảng Sach lên DataGridView dataGridView
+            string sachSql = "SELECT MaSach, TenSach, TheLoai, SoLuong, SoLuongConLai FROM Sach";
+            SqlDataAdapter sachAdapter = new SqlDataAdapter(sachSql, con);
+            DataTable tableSach = new DataTable();
+            sachAdapter.Fill(tableSach);
+
+            dataGridView.AutoGenerateColumns = false;
+            dataGridView.DataSource = tableSach;
+        }
+
+        private void btnThoat_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

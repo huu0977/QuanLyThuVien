@@ -22,9 +22,9 @@ namespace QuanLyThuVien
             public string ConnectionString()
             {
                 SqlConnectionStringBuilder builder =
-                    new SqlConnectionStringBuilder();
+                new SqlConnectionStringBuilder();
 
-                builder["Server"] = @".";
+                builder["Server"] = @".\SQL2017EXPRESS"; // Sửa từ @"." thành @".\SQL2017EXPRESS"
                 builder["Database"] = "QuanLyThuVien";
                 builder["Integrated Security"] = "True";
                 builder["TrustServerCertificate"] = "True";

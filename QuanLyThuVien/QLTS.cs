@@ -13,10 +13,7 @@ namespace QuanLyThuVien
 {
     public partial class QLTS : Form
     {
-        private string str = @"Data Source=.;
-                      Initial Catalog=QuanLyThuVien;
-                      Integrated Security=True;
-                      TrustServerCertificate=True";
+        private string str = @"Data Source=.\SQL2017EXPRESS;Initial Catalog=QuanLyThuVien;Integrated Security=True";
         public QLTS()
         {
             InitializeComponent();
