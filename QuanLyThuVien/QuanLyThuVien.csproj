@@ -73,8 +73,30 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="MyDataTable.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="obj\Debug\.NETFramework,Version=v4.8.AssemblyAttributes.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="QLMS.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="QLMS.Designer.cs">
+      <DependentUpon>QLMS.cs</DependentUpon>
+    </Compile>
+    <Compile Include="QLSACH.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="QLSACH.Designer.cs">
+      <DependentUpon>QLSACH.cs</DependentUpon>
+    </Compile>
+    <Compile Include="QLTS.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="QLTS.Designer.cs">
+      <DependentUpon>QLTS.cs</DependentUpon>
+    </Compile>
     <Compile Include="ThongKe.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -87,6 +109,13 @@
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="obj\Debug\QuanLyThuVien.AboutBox.resources" />
+    <EmbeddedResource Include="obj\Debug\QuanLyThuVien.Form1.resources" />
+    <EmbeddedResource Include="obj\Debug\QuanLyThuVien.Properties.Resources.resources" />
+    <EmbeddedResource Include="obj\Debug\QuanLyThuVien.QLMS.resources" />
+    <EmbeddedResource Include="obj\Debug\QuanLyThuVien.QLSACH.resources" />
+    <EmbeddedResource Include="obj\Debug\QuanLyThuVien.QLTS.resources" />
+    <EmbeddedResource Include="obj\Debug\QuanLyThuVien.ThongKe.resources" />
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -96,9 +125,24 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="QLMS.resx">
+      <DependentUpon>QLMS.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="QLSACH.resx">
+      <DependentUpon>QLSACH.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="QLTS.resx">
+      <DependentUpon>QLTS.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ThongKe.resx">
       <DependentUpon>ThongKe.cs</DependentUpon>
     </EmbeddedResource>
+    <None Include="bin\Debug\QuanLyThuVien.exe.config" />
+    <None Include="obj\Debug\DesignTimeResolveAssemblyReferences.cache" />
+    <None Include="obj\Debug\DesignTimeResolveAssemblyReferencesInput.cache" />
+    <None Include="obj\Debug\QuanLyThuVien.csproj.AssemblyReference.cache" />
+    <None Include="obj\Debug\QuanLyThuVien.csproj.CoreCompileInputs.cache" />
+    <None Include="obj\Debug\QuanLyThuVien.csproj.GenerateResource.cache" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -123,6 +167,17 @@
       <ProductName>.NET Framework 3.5 SP1</ProductName>
       <Install>false</Install>
     </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="bin\Debug\QuanLyThuVien.exe" />
+    <Content Include="bin\Debug\QuanLyThuVien.pdb" />
+    <Content Include="obj\Debug\QuanLyThuVien.csproj.FileListAbsolute.txt" />
+    <Content Include="obj\Debug\QuanLyThuVien.exe" />
+    <Content Include="obj\Debug\QuanLyThuVien.pdb" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="bin\Release\" />
+    <Folder Include="obj\Debug\TempPE\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

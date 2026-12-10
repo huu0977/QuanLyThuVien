@@ -39,5 +39,41 @@ namespace QuanLyThuVien
             }
            
         }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        QLMS qlms = null;
+        private void mnuMuon_Click(object sender, EventArgs e)
+        {
+            if (qlms == null || qlms.IsDisposed)
+            {
+                qlms = new QLMS();
+                qlms.MdiParent = this;
+                qlms.Show();
+            }
+        }
+        QLSACH qlsach = null;
+        private void mnuSach_Click(object sender, EventArgs e)
+        {
+            if (qlsach == null || qlsach.IsDisposed)
+            {
+                qlsach = new QLSACH();
+                qlsach.MdiParent = this;
+                qlsach.Show();
+            }
+        }
+        QLTS qlts = null;
+        private void mnuTra_Click(object sender, EventArgs e)
+        {
+            if (qlts == null || qlts.IsDisposed)
+            {
+                qlts = new QLTS();
+                qlts.MdiParent = this;
+                qlts.Show();
+            }
+        }
     }
 }

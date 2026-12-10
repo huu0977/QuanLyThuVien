@@ -36,15 +36,16 @@
             this.label8 = new System.Windows.Forms.Label();
             this.txtSLMuon = new System.Windows.Forms.MaskedTextBox();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.cboTen = new System.Windows.Forms.ComboBox();
             this.dtpHanTraQLMS = new System.Windows.Forms.DateTimePicker();
             this.dtpNgayMuonQLMS = new System.Windows.Forms.DateTimePicker();
-            this.cboDocGiaQLMS = new System.Windows.Forms.ComboBox();
             this.label3 = new System.Windows.Forms.Label();
             this.txtGhiChuQLMS = new System.Windows.Forms.TextBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.btnHuyQLMS = new System.Windows.Forms.Button();
+            this.cboSach = new System.Windows.Forms.ComboBox();
+            this.btnHuy = new System.Windows.Forms.Button();
+            this.btnSua = new System.Windows.Forms.Button();
             this.btnThemQLMS = new System.Windows.Forms.Button();
-            this.cboSachQLMS = new System.Windows.Forms.ComboBox();
             this.txtTonKho = new System.Windows.Forms.MaskedTextBox();
             this.label9 = new System.Windows.Forms.Label();
             this.dgvChiTiet = new System.Windows.Forms.DataGridView();
@@ -53,9 +54,11 @@
             this.SoLuongMuon = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.NgayMuon = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.HanTra = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.MaCTPM = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.MaPhieuMuon = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.MaSach = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.GhiChu = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.btnTaoMoiQLMS = new System.Windows.Forms.Button();
-            this.btnLuuQLMS = new System.Windows.Forms.Button();
             this.btnThoatQLMS = new System.Windows.Forms.Button();
             this.btnXoa = new System.Windows.Forms.Button();
             this.groupBox1.SuspendLayout();
@@ -81,7 +84,6 @@
             this.label4.Size = new System.Drawing.Size(82, 16);
             this.label4.TabIndex = 3;
             this.label4.Text = "Tên Độc Giả";
-            this.label4.Click += new System.EventHandler(this.label2_Click);
             // 
             // label5
             // 
@@ -91,7 +93,6 @@
             this.label5.Size = new System.Drawing.Size(79, 16);
             this.label5.TabIndex = 3;
             this.label5.Text = "Ngày Mượn:";
-            this.label5.Click += new System.EventHandler(this.label2_Click);
             // 
             // label6
             // 
@@ -101,7 +102,6 @@
             this.label6.Size = new System.Drawing.Size(54, 16);
             this.label6.TabIndex = 3;
             this.label6.Text = "Ghi chú:";
-            this.label6.Click += new System.EventHandler(this.label2_Click);
             // 
             // label7
             // 
@@ -111,7 +111,6 @@
             this.label7.Size = new System.Drawing.Size(41, 16);
             this.label7.TabIndex = 3;
             this.label7.Text = "Sách:";
-            this.label7.Click += new System.EventHandler(this.label2_Click);
             // 
             // label8
             // 
@@ -121,7 +120,6 @@
             this.label8.Size = new System.Drawing.Size(100, 16);
             this.label8.TabIndex = 3;
             this.label8.Text = "Số Lượng Mượn";
-            this.label8.Click += new System.EventHandler(this.label2_Click);
             // 
             // txtSLMuon
             // 
@@ -132,9 +130,9 @@
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.cboTen);
             this.groupBox1.Controls.Add(this.dtpHanTraQLMS);
             this.groupBox1.Controls.Add(this.dtpNgayMuonQLMS);
-            this.groupBox1.Controls.Add(this.cboDocGiaQLMS);
             this.groupBox1.Controls.Add(this.label3);
             this.groupBox1.Controls.Add(this.label6);
             this.groupBox1.Controls.Add(this.txtGhiChuQLMS);
@@ -146,7 +144,14 @@
             this.groupBox1.TabIndex = 4;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Thông tin phiếu nhập";
-            this.groupBox1.Enter += new System.EventHandler(this.groupBox1_Enter);
+            // 
+            // cboTen
+            // 
+            this.cboTen.FormattingEnabled = true;
+            this.cboTen.Location = new System.Drawing.Point(111, 22);
+            this.cboTen.Name = "cboTen";
+            this.cboTen.Size = new System.Drawing.Size(257, 24);
+            this.cboTen.TabIndex = 7;
             // 
             // dtpHanTraQLMS
             // 
@@ -164,14 +169,6 @@
             this.dtpNgayMuonQLMS.Size = new System.Drawing.Size(116, 22);
             this.dtpNgayMuonQLMS.TabIndex = 5;
             // 
-            // cboDocGiaQLMS
-            // 
-            this.cboDocGiaQLMS.FormattingEnabled = true;
-            this.cboDocGiaQLMS.Location = new System.Drawing.Point(111, 22);
-            this.cboDocGiaQLMS.Name = "cboDocGiaQLMS";
-            this.cboDocGiaQLMS.Size = new System.Drawing.Size(257, 24);
-            this.cboDocGiaQLMS.TabIndex = 6;
-            // 
             // label3
             // 
             this.label3.AutoSize = true;
@@ -180,7 +177,6 @@
             this.label3.Size = new System.Drawing.Size(59, 16);
             this.label3.TabIndex = 3;
             this.label3.Text = "Hạn Trả:";
-            this.label3.Click += new System.EventHandler(this.label2_Click);
             // 
             // txtGhiChuQLMS
             // 
@@ -188,13 +184,13 @@
             this.txtGhiChuQLMS.Name = "txtGhiChuQLMS";
             this.txtGhiChuQLMS.Size = new System.Drawing.Size(257, 22);
             this.txtGhiChuQLMS.TabIndex = 0;
-            this.txtGhiChuQLMS.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
             // 
             // groupBox2
             // 
-            this.groupBox2.Controls.Add(this.btnHuyQLMS);
+            this.groupBox2.Controls.Add(this.cboSach);
+            this.groupBox2.Controls.Add(this.btnHuy);
+            this.groupBox2.Controls.Add(this.btnSua);
             this.groupBox2.Controls.Add(this.btnThemQLMS);
-            this.groupBox2.Controls.Add(this.cboSachQLMS);
             this.groupBox2.Controls.Add(this.txtTonKho);
             this.groupBox2.Controls.Add(this.txtSLMuon);
             this.groupBox2.Controls.Add(this.label9);
@@ -207,33 +203,43 @@
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Chọn sách mượn";
             // 
-            // btnHuyQLMS
+            // cboSach
             // 
-            this.btnHuyQLMS.Location = new System.Drawing.Point(260, 113);
-            this.btnHuyQLMS.Name = "btnHuyQLMS";
-            this.btnHuyQLMS.Size = new System.Drawing.Size(75, 23);
-            this.btnHuyQLMS.TabIndex = 6;
-            this.btnHuyQLMS.Text = "Hủy";
-            this.btnHuyQLMS.UseVisualStyleBackColor = true;
-            this.btnHuyQLMS.Click += new System.EventHandler(this.btnHuyQLMS_Click);
+            this.cboSach.FormattingEnabled = true;
+            this.cboSach.Location = new System.Drawing.Point(78, 22);
+            this.cboSach.Name = "cboSach";
+            this.cboSach.Size = new System.Drawing.Size(257, 24);
+            this.cboSach.TabIndex = 8;
+            // 
+            // btnHuy
+            // 
+            this.btnHuy.Location = new System.Drawing.Point(261, 113);
+            this.btnHuy.Name = "btnHuy";
+            this.btnHuy.Size = new System.Drawing.Size(75, 23);
+            this.btnHuy.TabIndex = 6;
+            this.btnHuy.Text = "Hủy";
+            this.btnHuy.UseVisualStyleBackColor = true;
+            this.btnHuy.Click += new System.EventHandler(this.btnHuy_Click);
+            // 
+            // btnSua
+            // 
+            this.btnSua.Location = new System.Drawing.Point(98, 113);
+            this.btnSua.Name = "btnSua";
+            this.btnSua.Size = new System.Drawing.Size(75, 23);
+            this.btnSua.TabIndex = 6;
+            this.btnSua.Text = "Sửa";
+            this.btnSua.UseVisualStyleBackColor = true;
+            this.btnSua.Click += new System.EventHandler(this.btnSua_Click);
             // 
             // btnThemQLMS
             // 
-            this.btnThemQLMS.Location = new System.Drawing.Point(169, 113);
+            this.btnThemQLMS.Location = new System.Drawing.Point(179, 113);
             this.btnThemQLMS.Name = "btnThemQLMS";
             this.btnThemQLMS.Size = new System.Drawing.Size(75, 23);
             this.btnThemQLMS.TabIndex = 6;
             this.btnThemQLMS.Text = "Thêm";
             this.btnThemQLMS.UseVisualStyleBackColor = true;
             this.btnThemQLMS.Click += new System.EventHandler(this.btnThemQLMS_Click);
-            // 
-            // cboSachQLMS
-            // 
-            this.cboSachQLMS.FormattingEnabled = true;
-            this.cboSachQLMS.Location = new System.Drawing.Point(116, 22);
-            this.cboSachQLMS.Name = "cboSachQLMS";
-            this.cboSachQLMS.Size = new System.Drawing.Size(220, 24);
-            this.cboSachQLMS.TabIndex = 6;
             // 
             // txtTonKho
             // 
@@ -250,7 +256,6 @@
             this.label9.Size = new System.Drawing.Size(59, 16);
             this.label9.TabIndex = 3;
             this.label9.Text = "Tồn kho:";
-            this.label9.Click += new System.EventHandler(this.label2_Click);
             // 
             // dgvChiTiet
             // 
@@ -262,6 +267,9 @@
             this.SoLuongMuon,
             this.NgayMuon,
             this.HanTra,
+            this.MaCTPM,
+            this.MaPhieuMuon,
+            this.MaSach,
             this.GhiChu});
             this.dgvChiTiet.Location = new System.Drawing.Point(4, 222);
             this.dgvChiTiet.Name = "dgvChiTiet";
@@ -310,6 +318,30 @@
             this.HanTra.Name = "HanTra";
             this.HanTra.Width = 125;
             // 
+            // MaCTPM
+            // 
+            this.MaCTPM.DataPropertyName = "MaCTPM";
+            this.MaCTPM.HeaderText = "MaCTPM";
+            this.MaCTPM.MinimumWidth = 6;
+            this.MaCTPM.Name = "MaCTPM";
+            this.MaCTPM.Width = 125;
+            // 
+            // MaPhieuMuon
+            // 
+            this.MaPhieuMuon.DataPropertyName = "MaPhieuMuon";
+            this.MaPhieuMuon.HeaderText = "MaPhieuMuon";
+            this.MaPhieuMuon.MinimumWidth = 6;
+            this.MaPhieuMuon.Name = "MaPhieuMuon";
+            this.MaPhieuMuon.Width = 125;
+            // 
+            // MaSach
+            // 
+            this.MaSach.DataPropertyName = "MaSach";
+            this.MaSach.HeaderText = "MaSach";
+            this.MaSach.MinimumWidth = 6;
+            this.MaSach.Name = "MaSach";
+            this.MaSach.Width = 125;
+            // 
             // GhiChu
             // 
             this.GhiChu.DataPropertyName = "GhiChu";
@@ -320,22 +352,13 @@
             // 
             // btnTaoMoiQLMS
             // 
-            this.btnTaoMoiQLMS.Location = new System.Drawing.Point(48, 568);
+            this.btnTaoMoiQLMS.Location = new System.Drawing.Point(44, 568);
             this.btnTaoMoiQLMS.Name = "btnTaoMoiQLMS";
             this.btnTaoMoiQLMS.Size = new System.Drawing.Size(156, 51);
             this.btnTaoMoiQLMS.TabIndex = 0;
             this.btnTaoMoiQLMS.Text = "Tạo mới";
             this.btnTaoMoiQLMS.UseVisualStyleBackColor = true;
             this.btnTaoMoiQLMS.Click += new System.EventHandler(this.btnTaoMoiQLMS_Click);
-            // 
-            // btnLuuQLMS
-            // 
-            this.btnLuuQLMS.Location = new System.Drawing.Point(216, 568);
-            this.btnLuuQLMS.Name = "btnLuuQLMS";
-            this.btnLuuQLMS.Size = new System.Drawing.Size(156, 51);
-            this.btnLuuQLMS.TabIndex = 1;
-            this.btnLuuQLMS.Text = "Lưu Phiếu Mượn";
-            this.btnLuuQLMS.UseVisualStyleBackColor = true;
             // 
             // btnThoatQLMS
             // 
@@ -345,16 +368,17 @@
             this.btnThoatQLMS.TabIndex = 2;
             this.btnThoatQLMS.Text = "Thoát";
             this.btnThoatQLMS.UseVisualStyleBackColor = true;
-            this.btnThoatQLMS.Click += new System.EventHandler(this.btnThoat_Click);
+            this.btnThoatQLMS.Click += new System.EventHandler(this.btnThoatQLMS_Click);
             // 
             // btnXoa
             // 
-            this.btnXoa.Location = new System.Drawing.Point(384, 568);
+            this.btnXoa.Location = new System.Drawing.Point(299, 568);
             this.btnXoa.Name = "btnXoa";
             this.btnXoa.Size = new System.Drawing.Size(156, 51);
             this.btnXoa.TabIndex = 1;
             this.btnXoa.Text = "Xóa";
             this.btnXoa.UseVisualStyleBackColor = true;
+            this.btnXoa.Click += new System.EventHandler(this.btnXoa_Click);
             // 
             // QLMS
             // 
@@ -364,7 +388,6 @@
             this.Controls.Add(this.dgvChiTiet);
             this.Controls.Add(this.btnThoatQLMS);
             this.Controls.Add(this.btnXoa);
-            this.Controls.Add(this.btnLuuQLMS);
             this.Controls.Add(this.btnTaoMoiQLMS);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
@@ -401,21 +424,24 @@
         private System.Windows.Forms.GroupBox groupBox2;
         private System.Windows.Forms.MaskedTextBox textbox2;
         private System.Windows.Forms.Button btnThemQLMS;
-        private System.Windows.Forms.ComboBox cboSachQLMS;
-        private System.Windows.Forms.Button btnHuyQLMS;
+        private System.Windows.Forms.Button btnSua;
         private System.Windows.Forms.DataGridView dgvChiTiet;
         private System.Windows.Forms.Button btnTaoMoiQLMS;
-        private System.Windows.Forms.Button btnLuuQLMS;
         private System.Windows.Forms.Button btnThoatQLMS;
-        private System.Windows.Forms.ComboBox cboDocGiaQLMS;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.MaskedTextBox txtTonKho;
+        private System.Windows.Forms.Button btnXoa;
         private System.Windows.Forms.DataGridViewTextBoxColumn HoTen;
         private System.Windows.Forms.DataGridViewTextBoxColumn Sach;
         private System.Windows.Forms.DataGridViewTextBoxColumn SoLuongMuon;
         private System.Windows.Forms.DataGridViewTextBoxColumn NgayMuon;
         private System.Windows.Forms.DataGridViewTextBoxColumn HanTra;
+        private System.Windows.Forms.DataGridViewTextBoxColumn MaCTPM;
+        private System.Windows.Forms.DataGridViewTextBoxColumn MaPhieuMuon;
+        private System.Windows.Forms.DataGridViewTextBoxColumn MaSach;
         private System.Windows.Forms.DataGridViewTextBoxColumn GhiChu;
-        private System.Windows.Forms.Button btnXoa;
+        private System.Windows.Forms.ComboBox cboTen;
+        private System.Windows.Forms.ComboBox cboSach;
+        private System.Windows.Forms.Button btnHuy;
     }
 }
