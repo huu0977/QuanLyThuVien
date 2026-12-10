@@ -137,5 +137,17 @@
   <ItemGroup>
     <None Include="Resources\istockphoto-2161846467-612x612.jpg" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\connection.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\login-32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\chart-32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\folder-2-32.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
