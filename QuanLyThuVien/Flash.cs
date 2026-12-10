@@ -16,5 +16,18 @@ namespace QuanLyThuVien
         {
             InitializeComponent();
         }
+
+        private void Flash_Load(object sender, EventArgs e)
+        {
+            timer1.Interval = 2000; // Mở form trong 2 giây
+            timer1.Start();
+        }
+
+
+        private void timer1_Tick_1(object sender, EventArgs e)
+        {
+            timer1.Stop();
+            this.Close();
+        }
     }
 }

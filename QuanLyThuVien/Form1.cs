@@ -14,6 +14,8 @@ namespace QuanLyThuVien
     {
         public Form1()
         {
+            Flash flash = new Flash();
+            flash.ShowDialog();
             InitializeComponent();
         }
 

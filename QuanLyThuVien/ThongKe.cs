@@ -68,11 +68,8 @@ namespace QuanLyThuVien
                 SqlDataAdapter da = new SqlDataAdapter(query, con);
                 DataTable dt = new DataTable();
                 da.Fill(dt);
-
+                dataGridView.AutoGenerateColumns = false;
                 dataGridView.DataSource = dt;
-                dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-                dataGridView.ReadOnly = true;
-                dataGridView.AllowUserToAddRows = false;
             }
             catch (Exception ex)
             {
